@@ -21,13 +21,17 @@
           bindings = <&kp>, <&kp>;
       };
 
-      // End thumb key: tap = End, hold = Numbers layer, tap-then-hold = Arrows layer
-      td_layers: tap_dance_layers {
-          compatible = "zmk,behavior-tap-dance";
-          label = "TD_LAYERS";
-          #binding-cells = <0>;
+      // Layer thumb key (old End). Instant, no timing delay:
+      //   hold + another key  -> Numbers layer (hold-preferred: decides on the next key press)
+      //   tap, then press+hold -> Arrows layer (quick-tap: second press is instant)
+      ht_layers: hold_tap_layers {
+          compatible = "zmk,behavior-hold-tap";
+          label = "HT_LAYERS";
+          #binding-cells = <2>;
+          flavor = "hold-preferred";
           tapping-term-ms = <200>;
-          bindings = <&lt 4 END>, <&lt 5 END>;
+          quick-tap-ms = <300>;
+          bindings = <&mo>, <&mo>;
       };
     };
 
@@ -38,10 +42,10 @@
       display-name = "Base";
       bindings = <
         &kp EQUAL &kp N1    &kp N2   &kp N3   &kp N4     &kp N5 &tog 1                                                           &mo 3 &kp N6 &kp N7 &kp N8    &kp N9   &kp N0   &kp MINUS
-        &kp CAPS  &kp Q     &kp W    &kp E    &kp R      &kp T  &kp C_BRI_INC                                                            &kp C_VOL_UP &kp Y  &kp U  &kp I     &kp O    &kp P    &kp BSLH
-        &kp TAB   &kp A     &kp S    &kp D    &kp F      &kp G  &kp C_BRI_DEC           &kp LCTRL &kp LALT &kp LGUI  &kp RALT            &kp C_VOL_DN &kp H  &kp J  &kp K     &kp L    &kp SEMI &kp SQT
+        &kp TAB   &kp Q     &kp W    &kp E    &kp R      &kp T  &kp C_BRI_INC                                                            &kp C_VOL_UP &kp Y  &kp U  &kp I     &kp O    &kp P    &kp BSLH
+        &kp CAPS  &kp A     &kp S    &kp D    &kp F      &kp G  &kp C_BRI_DEC           &kp LCTRL &kp LALT &kp LGUI  &kp RALT            &kp C_VOL_DN &kp H  &kp J  &kp K     &kp L    &kp SEMI &kp SQT
         &kp LSHFT &kp Z     &kp X    &kp C    &kp V      &kp B                            &kp HOME &kp PG_UP                           &kp N  &kp M  &kp COMMA &kp DOT  &kp FSLH &kp RSHFT
-        &mo 2     &kp GRAVE &kp CAPS &kp LEFT &kp RIGHT                &kp BSPC &kp LGUI  &td_layers &kp ESC &kp ENTER &kp SPACE              &kp UP &kp DOWN  &kp LBKT &kp RBKT &mo 2
+        &mo 2     &kp GRAVE &kp CAPS &kp LEFT &kp RIGHT                &kp BSPC &kp LGUI  &ht_layers 4 5 &kp ESC &kp ENTER &kp SPACE              &kp UP &kp DOWN  &kp LBKT &kp RBKT &mo 2
       >;
     };
     keypad {
@@ -76,7 +80,7 @@
     };
     numbers {
       display-name = "Num";
-      // hold End: U I O = 7 8 9, J K L = 4 5 6, M , . = 1 2 3, Space = 0
+      // hold layer key: U I O = 7 8 9, J K L = 4 5 6, M , . = 1 2 3, Space = 0
       bindings = <
         &trans &trans &trans &trans &trans &trans &trans                                   &trans &trans &trans      &trans      &trans      &trans &trans
         &trans &trans &trans &trans &trans &trans &trans                                   &trans &trans &kp N7   &kp N8   &kp N9   &trans &trans
@@ -88,7 +92,7 @@
 
     arrows {
       display-name = "Arrows";
-      // tap End, then hold: H J K L = Left Down Up Right
+      // tap layer key, then hold: H J K L = Left Down Up Right
       bindings = <
         &trans &trans &trans &trans &trans &trans &trans                                   &trans &trans        &trans        &trans      &trans         &trans &trans
         &trans &trans &trans &trans &trans &trans &trans                                   &trans &trans        &trans        &trans      &trans         &trans &trans
